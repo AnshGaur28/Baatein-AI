@@ -1,78 +1,48 @@
-# RAG: AI-based Chatbot
+# Baatein AI
 
-An AI-based chatbot leveraging Langchain, OpenAI, and vector databases to answer queries related to a data store. This chatbot is easily deployable to websites and seamlessly adaptive to user needs. It is customizable to user data and requirements.
+The AI assistant for [Baatein](https://github.com/AnshGaur28/Baatein), a live customer support chat.
 
-## Technology Stack
+**Today** this repo holds a small prototype: a chatbot that answers a question using only a help document (retrieval-augmented generation, RAG). It is not connected to Baatein yet.
 
-1. **Frontend**: Swagger GUI
-2. **Backend**: Python, Langchain, OpenAI
-3. **Database**: Weaviate, Mongoose
+**Next**, it will become an assistant that can answer shoppers and help them get things done. See [Planned](#planned).
 
-## How to Use
+## How the prototype works
 
-1. **Set up an account** on [Weaviate](https://weaviate.io/) and [OpenAI](https://www.openai.com/).
-2. **Generate an OpenAI embedding API key**.
-3. **Connect to the Weaviate cloud database** using the URL and API key of your Weaviate cluster.
+1. Splits the help text in `data/dukaan-help.txt` into chunks.
+2. Turns the chunks into OpenAI embeddings and stores them in Weaviate.
+3. Finds the chunks closest to the question.
+4. Asks GPT-3.5 Turbo to answer from those chunks only, and to apologise when the answer isn't there.
 
-## Getting Started
+The sample text describes how ordering works in [Dukaan](https://github.com/AnshGaur28/Dukaan), a demo clothes shop.
 
-### Prerequisites
+Built with Python, FastAPI, LangChain, OpenAI and Weaviate.
 
-- Python 3.7 or higher
-- Weaviate account
-- OpenAI account
+## Run it
 
-### Installation
+You need Python 3.12, an [OpenAI](https://platform.openai.com/) API key and a [Weaviate](https://weaviate.io/) cluster.
 
-1. Clone the repository:
-    ```sh
-    git clone https://github.com/your-username/RAG-AI-Chatbot.git
-    cd RAG-AI-Chatbot
-    ```
+```sh
+git clone https://github.com/AnshGaur28/Baatein-AI.git
+cd Baatein-AI
+python3.12 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env   # then fill in the three values
+uvicorn main:app --reload
+```
 
-2. Install the required Python packages:
-    ```sh
-    pip install -r requirements.txt
-    ```
+Open http://localhost:8000. It asks the sample question "Can I cancel my order after it has shipped?" and returns the answer.
 
-### Configuration
+To use your own text, replace `data/dukaan-help.txt`. The question is set at the bottom of `main.py`.
 
-1. Set up environment variables:
-    ```sh
-    export OPENAI_API_KEY='your_openai_api_key'
-    export WEAVIATE_API_URL='your_weaviate_api_url'
-    export WEAVIATE_API_KEY='your_weaviate_api_key'
-    ```
+## Known limits
 
-### Running the Application
+- It answers one fixed question. There is no chat endpoint yet.
+- It stores the help text in Weaviate again on every request.
+- It uses the 2024 versions of LangChain and the Weaviate client.
 
-1. Start the backend server:
-    ```sh
-    python app.py
-    ```
+## Planned
 
-2. Access the Swagger GUI to interact with the API.
-
-## Customization
-
-The chatbot can be customized to fit specific user data and requirements. Follow these steps:
-
-1. Modify the `data_loader.py` script to load your custom data into the Weaviate database.
-2. Update the `query_handler.py` to handle your specific query logic.
-
-## Contributing
-
-We welcome contributions! Please follow these steps:
-
-1. Fork the repository.
-2. Create a new branch (`git checkout -b feature-branch`).
-3. Commit your changes (`git commit -am 'Add new feature'`).
-4. Push to the branch (`git push origin feature-branch`).
-5. Create a new Pull Request.
-
-
-
-## Contact
-
-For questions or support, please reach out to [ansh28.dinesh30@gmail.com]
-
+- **Live answers and actions with MCP**: look up orders, stock and products in Dukaan, and do simple tasks such as cancelling an order that hasn't shipped. The shopper confirms every action first.
+- **Help articles with RAG**: the idea in this prototype, offered to the assistant as a search tool.
+- **Handover**: pass the chat to a person in Baatein when the assistant isn't sure.

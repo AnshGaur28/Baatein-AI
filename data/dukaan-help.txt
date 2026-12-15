@@ -1,0 +1,17 @@
+Paying for an order
+You can pay with cash on delivery for any order. When online payment is switched on, you can also pay by card or UPI on a secure Razorpay page. An online order that is not paid within 30 minutes is cancelled automatically.
+
+Delivery
+Delivery is free and all prices include taxes. Your order page shows each step: placed, confirmed, shipped and delivered. You also get a notification when the step changes.
+
+Cancelling an order
+You can cancel an order for free until it ships. Open the order from My orders and choose Cancel order. Once an order has shipped, it can no longer be cancelled.
+
+Refunds
+If you paid online and cancel before the order ships, the money goes back to the way you paid. The order page shows "Refund on its way" and then "Refunded". If you chose cash on delivery, you have not paid anything, so there is nothing to refund.
+
+Sizes and stock
+Each size has its own stock. If a size is sold out, you cannot add it to the cart. Prices and stock in your cart are always current, so they can change between visits.
+
+Your account
+You can fill a cart before you have an account. To place an order, sign in with your email or with Google.
